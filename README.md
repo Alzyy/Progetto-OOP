@@ -10,14 +10,13 @@ Un piccolo gioco desktop realizzato in Java 25. Il giocatore apre pacchetti per 
 
 - **Java 25** per il gioco
 - **Swing** per l'interfaccia grafica
-- **SQLite** come database
-- **Jackson 3** per leggere e scrivere file JSON
+- **Jackson 3** per la persistenza dei dati
 - **Gradle** come build tool
 - **JUnit** per i test unitari
 - **Git** per il version control
 - **GitHub Actions** per la CI (compilazione e test automatici)
 
-Caffeine e HikariCP sono stati presi in considerazione ma esclusi dalla prima versione: con un solo utente concorrente e un database SQLite locale, caching e connection pooling probabilmente non darebbero un beneficio visibile.
+Caffeine e HikariCP con SQLite sono stati presi in considerazione ma esclusi dalla prima versione: con un solo utente concorrente e un database SQLite locale, caching e connection pooling probabilmente non darebbero un beneficio visibile.
 
 ## Game loop
 
@@ -33,11 +32,11 @@ Il ciclo di gioco previsto è semplice:
 
 ---
 
-### Selezione dell'avversario
+### Selezione dell’avversario
 
-Le carte disponibili per gli scontri possono essere mantenute ordinate per livello. Quando il giocatore schiera una carta, una binary search individua la posizione corrispondente al livello della carta. Si seleziona poi un avversario tra le carte vicine, entro un intervallo di livelli definito (per esempio, livello del giocatore ±2).
+Quando il giocatore schiera una carta, il gioco seleziona casualmente una carta avversaria della stessa rarità. All’avversario viene assegnato un livello vicino a quello della carta schierata: il livello può variare di **1 o 2 livelli**, in positivo o in negativo.
 
-Se sono presenti più carte candidate, il gioco ne sceglie una casualmente. In questo modo gli avversari restano di livello simile senza rendere ogni scontro identico. La binary search trova il punto di partenza; la scelta casuale tra i candidati evita di dipendere da quale elemento equivalente restituisce la ricerca.
+Per esempio, se la carta del giocatore è di livello 5, l’avversario può essere di livello 3, 4, 5, 6 o 7.
 
 ---
 
@@ -46,6 +45,7 @@ Se sono presenti più carte candidate, il gioco ne sceglie una casualmente. In q
 La quantità di XP necessaria per raggiungere il livello `lvl` è calcolata con la formula:
 
 $$\mathrm{XP}(lvl) = 5 \cdot lvl^2 + 50 \cdot lvl + 100$$
+
 La formula è ispirata al sistema di livelli del bot Discord MEE6.
 
 Ogni carta parte dal livello 0. Per ricavare il livello a partire dagli XP accumulati, si usa:

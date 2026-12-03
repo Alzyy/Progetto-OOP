@@ -1,0 +1,170 @@
+{
+  "common": [
+    {
+      "name": "Leporillo",
+      "description": "Un piccolo abitante del bosco, rapido e curioso.",
+      "attack": 2,
+      "defense": 2,
+      "health": 20,
+      "sprite": "assets/cards/common/leporillo.png"
+    },
+    {
+      "name": "Ricciospina",
+      "description": "Si protegge con aculei robusti e non si lascia intimidire.",
+      "attack": 1,
+      "defense": 4,
+      "health": 24,
+      "sprite": "assets/cards/common/ricciospina.png"
+    },
+    {
+      "name": "Tartaroccia",
+      "description": "Lenta, ma protetta da un guscio resistente.",
+      "attack": 1,
+      "defense": 5,
+      "health": 26,
+      "sprite": "assets/cards/common/tartaroccia.png"
+    },
+    {
+      "name": "Lontrilla",
+      "description": "Un animale acquatico agile e intelligente.",
+      "attack": 3,
+      "defense": 2,
+      "health": 21,
+      "sprite": "assets/cards/common/lontrilla.png"
+    },
+    {
+      "name": "Gracidoro",
+      "description": "Una rana super vivace che scatta con sorprendente energia.",
+      "attack": 3,
+      "defense": 2,
+      "health": 20,
+      "sprite": "assets/cards/common/gracidoro.png"
+    }
+  ],
+  "uncommon": [
+    {
+      "name": "Cervo di Smeraldo",
+      "description": "Le sue corna attirano l’energia delle foreste.",
+      "attack": 5,
+      "defense": 4,
+      "health": 32,
+      "sprite": "assets/cards/uncommon/cervo_di_smeraldo.png"
+    },
+    {
+      "name": "Volpina Lunare",
+      "description": "Una creatura elegante, avvolta da una tenue aura magica.",
+      "attack": 4,
+      "defense": 5,
+      "health": 34,
+      "sprite": "assets/cards/uncommon/volpina_lunare.png"
+    },
+    {
+      "name": "Guardiaradice",
+      "description": "Un antico protettore intrecciato a foglie e radici.",
+      "attack": 3,
+      "defense": 7,
+      "health": 38,
+      "sprite": "assets/cards/uncommon/guardiaradice.png"
+    },
+    {
+      "name": "Drago di Bruma",
+      "description": "Si muove silenzioso e lascia nell’aria scie luminose.",
+      "attack": 6,
+      "defense": 4,
+      "health": 31,
+      "sprite": "assets/cards/uncommon/drago_di_bruma.png"
+    },
+    {
+      "name": "Golem Muschioverde",
+      "description": "Roccia e cristalli gli offrono una difesa formidabile.",
+      "attack": 4,
+      "defense": 8,
+      "health": 40,
+      "sprite": "assets/cards/uncommon/golem_muschioverde.png"
+    }
+  ],
+  "rare": [
+    {
+      "name": "Lupo del Crepuscolo",
+      "description": "Un predatore spettrale che attacca dall’ombra.",
+      "attack": 9,
+      "defense": 6,
+      "health": 42,
+      "sprite": "assets/cards/rare/lupo_del_crepuscolo.png"
+    },
+    {
+      "name": "Grifone Azzurro",
+      "description": "Combina la forza del leone con la precisione dell’aquila.",
+      "attack": 8,
+      "defense": 8,
+      "health": 44,
+      "sprite": "assets/cards/rare/grifone_azzurro.png"
+    },
+    {
+      "name": "Serpe delle Maree",
+      "description": "Evoca correnti d’acqua per colpire e proteggersi.",
+      "attack": 7,
+      "defense": 9,
+      "health": 46,
+      "sprite": "assets/cards/rare/serpe_delle_maree.png"
+    },
+    {
+      "name": "Corvo Prismico",
+      "description": "Le sue piume riflettono bagliori che confondono gli avversari.",
+      "attack": 9,
+      "defense": 7,
+      "health": 43,
+      "sprite": "assets/cards/rare/corvo_prismico.png"
+    },
+    {
+      "name": "Drago Astrale",
+      "description": "Una creatura rara con poteri legati alle stelle.",
+      "attack": 10,
+      "defense": 7,
+      "health": 48,
+      "sprite": "assets/cards/rare/drago_astrale.png"
+    }
+  ],
+  "epic": [
+    {
+      "name": "Fenice Solare",
+      "description": "Rinasce tra fiamme dorate e non teme il pericolo.",
+      "attack": 13,
+      "defense": 10,
+      "health": 55,
+      "sprite": "assets/cards/epic/fenice_solare.png"
+    },
+    {
+      "name": "Drago Cremisi",
+      "description": "Una creatura possente, avvolta da energia ardente.",
+      "attack": 14,
+      "defense": 11,
+      "health": 58,
+      "sprite": "assets/cards/epic/drago_cremisi.png"
+    },
+    {
+      "name": "Unicorno dell’Alba",
+      "description": "La sua luce protegge gli alleati e respinge i nemici.",
+      "attack": 11,
+      "defense": 14,
+      "health": 62,
+      "sprite": "assets/cards/epic/unicorno_dell_alba.png"
+    },
+    {
+      "name": "Leone Imperiale",
+      "description": "Difende il suo territorio con coraggio e disciplina.",
+      "attack": 13,
+      "defense": 13,
+      "health": 60,
+      "sprite": "assets/cards/epic/leone_imperiale.png"
+    },
+    {
+      "name": "Fenice Celeste",
+      "description": "Porta un’aura luminosa che sembra provenire dai cieli.",
+      "attack": 12,
+      "defense": 15,
+      "health": 64,
+      "sprite": "assets/cards/epic/fenice_celeste.png"
+    }
+  ]
+}
