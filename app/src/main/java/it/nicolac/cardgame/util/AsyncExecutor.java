@@ -12,7 +12,7 @@ public class AsyncExecutor {
         @Override
         public Thread newThread(Runnable r) {
             Thread t = new Thread(r);
-            t.setName("CardGame-Executor-" + t.threadId());
+            t.setName("CardGame-AsyncExecutor-" + t.threadId());
             t.setDaemon(true);
             return t;
         }

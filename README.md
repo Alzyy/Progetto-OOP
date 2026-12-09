@@ -18,6 +18,12 @@ Un piccolo gioco desktop realizzato in Java 25. Il giocatore apre pacchetti per 
 
 Caffeine e HikariCP con SQLite sono stati presi in considerazione ma esclusi dalla prima versione: con un solo utente concorrente e un database SQLite locale, caching e connection pooling probabilmente non darebbero un beneficio visibile.
 
+## Stato attuale
+
+Le classi principali dei modelli, dei repository e della persistenza sono state definite. Sono già implementati il caricamento delle carte e degli oggetti da JSON, il salvataggio e il caricamento del giocatore, gli inventari e la struttura base del registro dei combattimenti.
+
+Il combattimento, l'apertura dei pacchetti, la selezione completa dell'avversario e i gestori degli altri menu non sono ancora implementati. Il nuovo gioco e il caricamento sono gestiti dal menu iniziale, ma alcune operazioni mostrano ancora solo i collegamenti previsti o metodi vuoti.
+
 ## Game loop
 
 Il ciclo di gioco previsto è semplice:
@@ -33,6 +39,8 @@ Il ciclo di gioco previsto è semplice:
 ---
 
 ### Selezione dell’avversario
+
+La selezione dell'avversario descritta di seguito è una regola prevista e non è ancora presente in `CombatService`.
 
 Quando il giocatore schiera una carta, il gioco seleziona casualmente una carta avversaria della stessa rarità. All’avversario viene assegnato un livello vicino a quello della carta schierata: il livello può variare di **1 o 2 livelli**, in positivo o in negativo.
 
@@ -57,7 +65,7 @@ La formula può differire di un livello nei primi tre livelli; dal livello 4 in 
 ---
 
 
-### Apertura dei pacchetti
+### Apertura dei pacchetti (non ancora implementata)
 
 Ogni pacchetto contiene 5 carte. Quando l'utente clicca **«Apri pacchetto»**, il gioco sceglie casualmente un tipo di pacchetto tra quelli disponibili, tutti con la stessa probabilità. Genera un indice casuale tra `0` e `numeroDiPackType - 1` e seleziona il pacchetto corrispondente. Il weighted raffle viene usato solo per estrarre la rarità delle carte.
 

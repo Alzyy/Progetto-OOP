@@ -1,10 +1,10 @@
 package it.nicolac.cardgame.model;
 
 import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import it.nicolac.cardgame.exceptions.inventory.InventoryFullException;
 import it.nicolac.cardgame.model.enums.CardRarity;
+import it.nicolac.cardgame.model.save.CardSave;
 import lombok.Data;
 
 @Data 
@@ -23,7 +23,7 @@ public class Card {
     private int atk;
     private int def;
 
-    private HashMap<String, ItemSave> items;
+    private HashMap<String, Integer> items;
 
 
     public Card(String spriteLoc, String name, String description, CardRarity rarity, int health, int level, long exp, int atk, int def) {
@@ -48,24 +48,23 @@ public class Card {
 
         items.compute(item.getInternalId(), (k, v) -> {
             if(v == null) {
-                return new ItemSave(item, new AtomicInteger(1));
+                return 1;
             } else {
-                v.getQuantity().incrementAndGet();
-                return v;
+                return v + 1;
             }
         });
     }
 
 
     public void useItem(String itemId, int quantity) {
-        ItemSave itemSave = items.get(itemId);
-        if(itemSave == null || itemSave.getQuantity().get() < quantity) {
+        Integer itemSave = items.get(itemId);
+        if(itemSave == null || itemSave < quantity) {
             throw new IllegalArgumentException("Not enough items or item not found");
         }
 
-        itemSave.getQuantity().addAndGet(-quantity);
+        items.computeIfPresent(itemId, (k, v) -> v - quantity);
 
-        if(itemSave.getQuantity().get() <= 0) {
+        if(itemSave == null || itemSave <= 0) {
             items.remove(itemId);
         }
     }
@@ -85,4 +84,11 @@ public class Card {
                 ", def=" + def +
                 '}';
     }
+
+
+    public CardSave toCardSave() {
+        return new CardSave(name, level, exp, health, items);
+    }
 }
+
+

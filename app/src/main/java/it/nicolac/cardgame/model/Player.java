@@ -1,7 +1,11 @@
 package it.nicolac.cardgame.model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
+import it.nicolac.cardgame.model.save.CardSave;
+import it.nicolac.cardgame.model.save.PlayerSave;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -10,8 +14,66 @@ import lombok.Data;
 public class Player {
 
     
-    
     private final ArrayList<Card> cards;
-    private final ArrayList<Item> items;
+    private final HashMap<String, Integer> items;
     
+
+    public void addCard(Card card) {
+        cards.add(card);
+    }
+
+
+    public void removeCard(Card card) {
+        cards.remove(card);
+    }
+
+    public void removeItem(Item item) {
+        items.remove(item.getInternalId());
+    }
+
+    public boolean hasCard(String name) {
+        return cards.parallelStream().anyMatch(c -> c.getName().equals(name));
+    }
+
+    public boolean hasItem(String internalId) {
+        return items.containsKey(internalId);
+    }
+
+    @SuppressWarnings("null")
+    public Player(PlayerSave playerSave) {
+        this.cards = new ArrayList<>(playerSave.cardSaves().stream().map(CardSave::toCard).toList());
+        this.items = new HashMap<>(playerSave.items());
+    }
+
+    public boolean addItem(Item item) {
+        if(hasItem(item.getInternalId())) {
+            items.compute(item.getInternalId(), (k, v) -> v + 1);
+            return true;
+        }
+        items.put(item.getInternalId(), 1);
+        return true;
+    }
+
+    public boolean consumeItem(String internalId) {
+        if(!hasItem(internalId)) {
+            return false;
+        }
+        items.computeIfPresent(internalId, (k, v) -> v - 1);
+        if(items.get(internalId) <= 0) {
+            items.remove(internalId);
+        }
+        return true;
+    }
+
+
+    public PlayerSave toPlayerSave() {
+        List<CardSave> cards = new ArrayList<>();
+        for (Card card : this.cards) {
+            cards.add(card.toCardSave());
+        }
+        return new PlayerSave(cards, items);
+    }
+
+
+
 }

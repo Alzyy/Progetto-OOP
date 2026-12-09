@@ -22,5 +22,5 @@ public class Item {
                 ", sprite='" + sprite + '\'' +
                 ", description='" + description + '\'' +
                 '}';
-    }     
+    }
 }

@@ -17,6 +17,7 @@ import tools.jackson.databind.ObjectMapper;
 public class CardRepository {
     
 
+    private static CardRepository instance;
     private final ConcurrentHashMap<CardRarity, List<Card>> cardsByRarity = new ConcurrentHashMap<>();
 
     public CardRepository() {
@@ -87,4 +88,15 @@ public class CardRepository {
         return Optional.empty();
     }
 
+
+    public static CardRepository getInstance() {
+        if (instance == null) {
+            synchronized (CardRepository.class) {
+                if (instance == null) {
+                    instance = new CardRepository();
+                }
+            }
+        }
+        return instance;
+    }
 }

@@ -1,6 +1,6 @@
 ### Implementazione della carta
 
-Ogni carta sarà rappresentata nel codice da un oggetto con i seguenti attributi:
+Ogni carta è rappresentata nel codice dalla classe `Card`.
 
 ```java
 private final String sprite;
@@ -16,21 +16,91 @@ private long exp;
 private int atk;
 private int def;
 
-private HashSet<Item> items;
+private HashMap<String, Integer> items;
 ```
 
 #### Attributi
 
-- **`sprite`**: path della carta della creatura.
-- **`name`** e **`description`**: nome e descrizione della carta, caricati dal file JSON che contiene i dati delle carte.
-- **`rarity`**: rarità della carta, rappresentata dall’enum `CardRarity`.
-- **`maxHealth`**: vita massima della carta. Immutabile durante il gioco
-- **`health`**: vita della carta. Sono modificabili durante il gioco, la vita diminuisce durante i combattimenti.
+- **`sprite`**: percorso dell'immagine della carta.
+- **`name`** e **`description`**: nome e descrizione della carta, caricati dal file JSON.
+- **`rarity`**: rarità della carta, rappresentata dall'enum `CardRarity`.
+- **`maxHealth`**: vita massima iniziale della carta. È final e viene impostata una sola volta dal costruttore insieme alla vita iniziale.
+- **`health`**: vita corrente della carta. Viene modificata durante il gioco e nei combattimenti.
+- **`level`** e **`exp`**: livello ed esperienza della carta. Entrambi sono modificabili durante il gioco.
+- **`atk`** e **`def`**: valori di attacco e difesa caricati da JSON.
+- **`items`**: oggetti associati alla carta. Il valore è una mappa `HashMap<String, Integer>`, dove la chiave è l'`internalId` dell'oggetto e il valore è la quantità posseduta.
 
-- **`level`** e **`exp`**: livello ed esperienza della carta. Sono modificabili durante il gioco; il livello aumenta quando la carta raggiunge la soglia di esperienza prevista.
-- **`atk`** e **`def`**: valori di attacco e difesa, modificabili quando la carta sale di livello.
-- **`items`**: inventario degli oggetti associati alla carta. La struttura è un hashset per evitare duplicati
+Gli attributi identificativi e le statistiche iniziali sono gestiti da Lombok tramite `@Data`. I dati mutabili possono essere modificati con i setter generati, mentre `sprite`, `name`, `description`, `rarity` e `maxHealth` sono final.
 
-#### Oggetti equipaggiabili
+#### Rarità
 
-Ogni creatura potrà equipaggiare al massimo **quattro oggetti**.
+La rarità è rappresentata dall'enum `CardRarity`:
+
+```java
+public enum CardRarity {
+    COMMON,
+    UNCOMMON,
+    RARE,
+    EPIC
+}
+```
+
+Il caricamento da JSON converte il nome della rarità in maiuscolo e lo trasforma in un valore dell'enum, ad esempio `common` diventa `CardRarity.COMMON`.
+
+#### Oggetti associati alla carta
+
+Una carta può associare al massimo quattro tipi diversi di oggetti. Il limite viene controllato in base alla dimensione della mappa `items`, non al numero totale delle quantità possedute.
+
+```java
+public void addItem(Item item) {
+    if (items.size() == 4) {
+        throw new InventoryFullException();
+    }
+
+    items.compute(item.getInternalId(), (k, v) -> {
+        if (v == null) {
+            return 1;
+        }
+        return v + 1;
+    });
+}
+```
+
+Il metodo `useItem(String itemId, int quantity)` consuma una quantità dell'oggetto associato alla carta. Se l'identificatore non esiste o la quantità disponibile è insufficiente, viene sollevata un'`IllegalArgumentException`.
+
+#### Caricamento delle carte
+
+`CardRepository` legge `/cards.json` dal classpath durante la propria inizializzazione. Le carte vengono raggruppate in una `ConcurrentHashMap<CardRarity, List<Card>>` usando la rarità come chiave.
+
+Ogni carta parte dal livello 0 e dall'esperienza 0. L'esperienza e il livello verranno poi modificati dal gioco o caricati dal salvataggio.
+
+Una voce del JSON ha questa forma:
+
+```json
+{
+  "name": "Leporillo",
+  "description": "Un piccolo abitante del bosco, rapido e curioso.",
+  "attack": 2,
+  "defense": 2,
+  "health": 20,
+  "sprite": "assets/cards/common/leporillo.png"
+}
+```
+
+Il repository espone i metodi `getCardsByRarity`, `getAllCards` e `getCardByName`. La ricerca per nome è case-insensitive.
+
+#### Persistenza
+
+La persistenza dei dati mutabili della carta avviene tramite il record `CardSave`:
+
+```java
+public record CardSave(
+    String cardName,
+    int level,
+    long exp,
+    int currentHealth,
+    HashMap<String, Integer> itemIds
+) { }
+```
+
+Quando viene salvata una carta, vengono conservati nome, livello, esperienza, vita corrente e oggetti associati. Durante il caricamento, `CardSave.toCard()` recupera la carta dal `CardRepository`, la personalizza con i dati salvati e copia gli oggetti nella mappa della carta.

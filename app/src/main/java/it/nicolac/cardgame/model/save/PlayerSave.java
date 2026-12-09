@@ -1,7 +1,9 @@
 package it.nicolac.cardgame.model.save;
 
+import java.util.HashMap;
 import java.util.List;
 
-public record PlayerSave(List<CardSave> cardSaves, List<String> itemIds) {
+
+public record PlayerSave(List<CardSave> cardSaves, HashMap<String, Integer> items) {
     
 }
