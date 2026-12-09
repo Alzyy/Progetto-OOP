@@ -1,7 +1,6 @@
 package it.nicolac.cardgame.model;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import it.nicolac.cardgame.exceptions.inventory.InventoryFullException;

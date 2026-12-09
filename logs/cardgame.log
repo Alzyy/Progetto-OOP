@@ -61,3 +61,23 @@
 2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
 2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Loaded 1 items
 2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Application started.
+2026-12-09 12:00:31 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from classpath resource: /cards.json
+2026-12-09 12:00:32 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
+2026-12-09 12:00:32 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
+2026-12-09 12:00:32 INFO  [main] it.nicolac.cardgame.app.App - Loaded 1 items
+2026-12-09 12:00:32 INFO  [main] it.nicolac.cardgame.app.App - Application started.
+2026-12-09 12:00:58 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from classpath resource: /cards.json
+2026-12-09 12:00:58 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
+2026-12-09 12:00:58 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
+2026-12-09 12:00:58 INFO  [main] it.nicolac.cardgame.app.App - Loaded 1 items
+2026-12-09 12:00:58 INFO  [main] it.nicolac.cardgame.app.App - Application started.
+2026-12-09 12:01:08 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from classpath resource: /cards.json
+2026-12-09 12:01:09 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
+2026-12-09 12:01:09 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
+2026-12-09 12:01:09 INFO  [main] it.nicolac.cardgame.app.App - Loaded 1 items
+2026-12-09 12:01:09 INFO  [main] it.nicolac.cardgame.app.App - Application started.
+2026-12-09 12:01:35 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from classpath resource: /cards.json
+2026-12-09 12:01:35 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
+2026-12-09 12:01:35 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
+2026-12-09 12:01:35 INFO  [main] it.nicolac.cardgame.app.App - Loaded 1 items
+2026-12-09 12:01:35 INFO  [main] it.nicolac.cardgame.app.App - Application started.
