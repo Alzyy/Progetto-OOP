@@ -1,0 +1,8 @@
+{
+    "health_potion": {
+        "internal_id": "health_potion",
+        "name": "Health Potion",
+        "sprite": "assets/items/health_potion.png",
+        "description": "Restores 50 health points."
+    }
+}   

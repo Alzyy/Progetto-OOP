@@ -1,6 +1,7 @@
 package it.nicolac.cardgame.repository;
 
-import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,24 +17,28 @@ import tools.jackson.databind.ObjectMapper;
 public class CardRepository {
     
 
-    private final File CARD_JSON;
-
-
     private final ConcurrentHashMap<CardRarity, List<Card>> cardsByRarity = new ConcurrentHashMap<>();
 
     public CardRepository() {
-        CARD_JSON = new File(getClass().getResource("/cards.json").getFile());
         loadCards();
     }
 
 
     private void loadCards() {
-        App.LOGGER.info("Loading cards from JSON file: " + CARD_JSON);
+        App.LOGGER.info("Loading cards from classpath resource: /cards.json");
         ObjectMapper mapper = new ObjectMapper();
         TypeReference<Map<String, List<Map<String, Object>>>> typeRef = new TypeReference<>() {}; 
         //prima mappa è la rarità, la lista è perchè una rarità ha più carte, map<string,object> sono gli attributi della carta.
 
-        Map<String, List<Map<String,Object>>> cardData = mapper.readValue(CARD_JSON, typeRef);
+        Map<String, List<Map<String,Object>>> cardData;
+        try (InputStream input = getClass().getResourceAsStream("/cards.json")) {
+            if (input == null) {
+                throw new IllegalStateException("Missing classpath resource: /cards.json");
+            }
+            cardData = mapper.readValue(input, typeRef);
+        } catch (IOException e) {
+            throw new IllegalStateException("Unable to read /cards.json", e);
+        }
         int index = 0;
 
         for(var rarity : cardData.entrySet()) {

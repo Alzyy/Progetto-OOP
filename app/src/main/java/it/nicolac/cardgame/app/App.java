@@ -7,6 +7,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import it.nicolac.cardgame.repository.CardRepository;
+import it.nicolac.cardgame.repository.ItemRepository;
 
 public class App {
 
@@ -14,10 +15,11 @@ public class App {
     public static final ExecutorService EXECUTOR_SERVICE = Executors.newVirtualThreadPerTaskExecutor();
 
     private final CardRepository cardRepository;
+    private final ItemRepository itemRepository;
 
     public App() {
         this.cardRepository = new CardRepository();
-    
+        this.itemRepository = new ItemRepository();
     }
 
     public static void main(String[] args) {

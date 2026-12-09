@@ -50,3 +50,14 @@
 2026-12-03 17:58:27 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from JSON file: D:\Dev\Progetto-OOP\app\build\resources\main\cards.json
 2026-12-03 17:58:27 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
 2026-12-03 17:58:27 INFO  [main] it.nicolac.cardgame.app.App - Application started.
+2026-12-09 10:23:00 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from JSON file: /home/nicola/Desktop/Progetto%20OOP/app/build/resources/main/cards.json
+2026-12-09 10:28:02 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from JSON file: /home/nicola/Desktop/Progetto%20OOP/app/build/resources/main/cards.json
+2026-12-09 10:33:55 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from JSON file: file:/home/nicola/Desktop/Progetto%20OOP/app/build/libs/app-1.0.0.jar!/cards.json
+2026-12-09 10:34:37 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from classpath resource: /cards.json
+2026-12-09 10:34:37 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
+2026-12-09 10:34:37 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
+2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Loading cards from classpath resource: /cards.json
+2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Loaded 20 cards
+2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Loading items from classpath resource: /items.json
+2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Loaded 1 items
+2026-12-09 10:34:59 INFO  [main] it.nicolac.cardgame.app.App - Application started.
