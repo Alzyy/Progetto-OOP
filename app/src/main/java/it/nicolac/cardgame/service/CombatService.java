@@ -16,5 +16,12 @@ public class CombatService {
         this.combatPairs = new ConcurrentHashMap<>();
     }
 
+
+    public void startCombat(Card playerCard, Card enemyCard) {
+        // TODO: la logica
+    }
+
+
+
     
 }

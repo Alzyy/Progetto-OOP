@@ -8,17 +8,13 @@ import it.nicolac.cardgame.app.App;
 
 public class CombatRepository {
 
-
     private static CombatRepository instance;
 
     private final File combatLogs = new File(System.getProperty("user.dir") + ".cardgame" + File.separator + "combat.log");
 
-
-
     public CombatRepository() {
         load();
     }
-
 
     private void load() {
         if(!combatLogs.exists()) {
@@ -41,7 +37,6 @@ public class CombatRepository {
             throw new RuntimeException("Failed to write combat log.", e);
         }
     }
-
 
     public static CombatRepository getInstance() {
         if(instance == null) {

@@ -1,4 +1,4 @@
-package it.nicolac.cardgame.ui.dialog;
+package it.nicolac.cardgame.ui.menu;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -6,17 +6,17 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import it.nicolac.cardgame.app.App;
+import it.nicolac.cardgame.model.Player;
 import it.nicolac.cardgame.repository.SaveRepository;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 
 public class LoadMenu {
 
-    private static SaveRepository saveRepository;
+    private SaveRepository saveRepository;
 
     private static final Dimension d = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -25,10 +25,10 @@ public class LoadMenu {
 
     private JFrame frame;
     public LoadMenu() {
-        LoadMenu.saveRepository = SaveRepository.getInstance();
+        this.saveRepository = SaveRepository.getInstance();
 
         SwingUtilities.invokeLater(() -> {
-            frame = new JFrame("Esame OOP - Menù principale");
+            frame = new JFrame("Esame OOP - Menu di caricamento");
 
             frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
             frame.setSize(WIDTH ,HEIGHT);
@@ -76,8 +76,16 @@ public class LoadMenu {
 
     public void handleLoadGameClick(ActionEvent e) {
         if(saveRepository.doesSaveExist()) {
+            try {
+                App.setPlayer(new Player(SaveRepository.getInstance().load()));
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
             System.out.println("Carica partita button clicked!");
+            new MainMenu(frame);
         } else {
+            saveRepository.createNewSave();
+            new MainMenu(frame);
             System.out.println("No save file found.");
         }
     }

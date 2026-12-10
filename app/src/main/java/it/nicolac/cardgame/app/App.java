@@ -6,12 +6,8 @@ import org.apache.logging.log4j.Logger;
 
 import it.nicolac.cardgame.model.Player;
 import it.nicolac.cardgame.model.save.PlayerSave;
-import it.nicolac.cardgame.repository.CardRepository;
-import it.nicolac.cardgame.repository.CombatRepository;
-import it.nicolac.cardgame.repository.ItemRepository;
 import it.nicolac.cardgame.repository.SaveRepository;
-import it.nicolac.cardgame.service.CombatService;
-import it.nicolac.cardgame.ui.dialog.LoadMenu;
+import it.nicolac.cardgame.ui.menu.LoadMenu;
 import it.nicolac.cardgame.util.AsyncExecutor;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,10 +17,8 @@ public class App {
 
     public static final Logger LOGGER = LogManager.getLogger(App.class);
 
-
-
     @Getter @Setter
-    private static Player player;
+    private static Player player = new Player(SaveRepository.EMPTY);
     
     public App() {
         new LoadMenu();
@@ -39,7 +33,7 @@ public class App {
     public static void shutdown() {
         PlayerSave save = player.toPlayerSave();
         try {
-            LOGGER.info("Shutting down, saving player data!");
+            LOGGER.info("Shutting down, saving player data");
             SaveRepository.getInstance().save(save);
         } catch (Exception e) {
             LOGGER.error("Error saving player data: " + e.getMessage(), e);

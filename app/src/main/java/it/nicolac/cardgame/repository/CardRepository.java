@@ -62,8 +62,6 @@ public class CardRepository {
         App.LOGGER.info("Loaded " + index + " cards");
     }
 
-
-
     public List<Card> getCardsByRarity(CardRarity rarity) {
         return cardsByRarity.getOrDefault(rarity, new ArrayList<>());
     }
@@ -76,7 +74,6 @@ public class CardRepository {
         return allCards;
     }
 
-
     public Optional<Card> getCardByName(String name) {
         for (List<Card> cards : cardsByRarity.values()) {
             for (Card card : cards) {
@@ -88,6 +85,23 @@ public class CardRepository {
         return Optional.empty();
     }
 
+    public Card getRandomCardByRarity(CardRarity rarity) {
+        List<Card> cards = getCardsByRarity(rarity);
+        if (cards.isEmpty()) {
+            throw new IllegalArgumentException("No cards found for rarity: " + rarity);
+        }
+        int randomIndex = (int) (Math.random() * cards.size());
+        return cards.get(randomIndex);
+    }
+
+    public Card getRandomCard() {
+        List<Card> allCards = getAllCards();
+        if (allCards.isEmpty()) {
+            throw new IllegalStateException("No cards available");
+        }
+        int randomIndex = (int) (Math.random() * allCards.size());
+        return allCards.get(randomIndex);
+    }
 
     public static CardRepository getInstance() {
         if (instance == null) {

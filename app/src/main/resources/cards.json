@@ -6,7 +6,7 @@
       "attack": 2,
       "defense": 2,
       "health": 20,
-      "sprite": "assets/cards/common/leporillo.png"
+      "sprite": "/assets/cards/common/leporillo.png"
     },
     {
       "name": "Ricciospina",
@@ -14,7 +14,7 @@
       "attack": 1,
       "defense": 4,
       "health": 24,
-      "sprite": "assets/cards/common/ricciospina.png"
+      "sprite": "/assets/cards/common/ricciospina.png"
     },
     {
       "name": "Tartaroccia",
@@ -22,7 +22,7 @@
       "attack": 1,
       "defense": 5,
       "health": 26,
-      "sprite": "assets/cards/common/tartaroccia.png"
+      "sprite": "/assets/cards/common/tartaroccia.png"
     },
     {
       "name": "Lontrilla",
@@ -30,7 +30,7 @@
       "attack": 3,
       "defense": 2,
       "health": 21,
-      "sprite": "assets/cards/common/lontrilla.png"
+      "sprite": "/assets/cards/common/lontrilla.png"
     },
     {
       "name": "Gracidoro",
@@ -38,17 +38,17 @@
       "attack": 3,
       "defense": 2,
       "health": 20,
-      "sprite": "assets/cards/common/gracidoro.png"
+      "sprite": "/assets/cards/common/gracidoro.png"
     }
   ],
   "uncommon": [
     {
       "name": "Cervo di Smeraldo",
-      "description": "Le sue corna attirano l’energia delle foreste.",
+      "description": "Le sue corna attirano l'energia delle foreste.",
       "attack": 5,
       "defense": 4,
       "health": 32,
-      "sprite": "assets/cards/uncommon/cervo_di_smeraldo.png"
+      "sprite": "/assets/cards/uncommon/cervo_di_smeraldo.png"
     },
     {
       "name": "Volpina Lunare",
@@ -56,7 +56,7 @@
       "attack": 4,
       "defense": 5,
       "health": 34,
-      "sprite": "assets/cards/uncommon/volpina_lunare.png"
+      "sprite": "/assets/cards/uncommon/volpina_lunare.png"
     },
     {
       "name": "Guardiaradice",
@@ -64,15 +64,15 @@
       "attack": 3,
       "defense": 7,
       "health": 38,
-      "sprite": "assets/cards/uncommon/guardiaradice.png"
+      "sprite": "/assets/cards/uncommon/guardiaradice.png"
     },
     {
       "name": "Drago di Bruma",
-      "description": "Si muove silenzioso e lascia nell’aria scie luminose.",
+      "description": "Si muove silenzioso e lascia nell'aria scie luminose.",
       "attack": 6,
       "defense": 4,
       "health": 31,
-      "sprite": "assets/cards/uncommon/drago_di_bruma.png"
+      "sprite": "/assets/cards/uncommon/drago_di_bruma.png"
     },
     {
       "name": "Golem Muschioverde",
@@ -80,33 +80,33 @@
       "attack": 4,
       "defense": 8,
       "health": 40,
-      "sprite": "assets/cards/uncommon/golem_muschioverde.png"
+      "sprite": "/assets/cards/uncommon/golem_muschioverde.png"
     }
   ],
   "rare": [
     {
       "name": "Lupo del Crepuscolo",
-      "description": "Un predatore spettrale che attacca dall’ombra.",
+      "description": "Un predatore spettrale che attacca dall'ombra.",
       "attack": 9,
       "defense": 6,
       "health": 42,
-      "sprite": "assets/cards/rare/lupo_del_crepuscolo.png"
+      "sprite": "/assets/cards/rare/lupo_del_crepuscolo.png"
     },
     {
       "name": "Grifone Azzurro",
-      "description": "Combina la forza del leone con la precisione dell’aquila.",
+      "description": "Combina la forza del leone con la precisione dell'aquila.",
       "attack": 8,
       "defense": 8,
       "health": 44,
-      "sprite": "assets/cards/rare/grifone_azzurro.png"
+      "sprite": "/assets/cards/rare/grifone_azzurro.png"
     },
     {
       "name": "Serpe delle Maree",
-      "description": "Evoca correnti d’acqua per colpire e proteggersi.",
+      "description": "Evoca correnti d'acqua per colpire e proteggersi.",
       "attack": 7,
       "defense": 9,
       "health": 46,
-      "sprite": "assets/cards/rare/serpe_delle_maree.png"
+      "sprite": "/assets/cards/rare/serpe_delle_maree.png"
     },
     {
       "name": "Corvo Prismico",
@@ -114,7 +114,7 @@
       "attack": 9,
       "defense": 7,
       "health": 43,
-      "sprite": "assets/cards/rare/corvo_prismico.png"
+      "sprite": "/assets/cards/rare/corvo_prismico.png"
     },
     {
       "name": "Drago Astrale",
@@ -122,7 +122,7 @@
       "attack": 10,
       "defense": 7,
       "health": 48,
-      "sprite": "assets/cards/rare/drago_astrale.png"
+      "sprite": "/assets/cards/rare/drago_astrale.png"
     }
   ],
   "epic": [
@@ -132,7 +132,7 @@
       "attack": 13,
       "defense": 10,
       "health": 55,
-      "sprite": "assets/cards/epic/fenice_solare.png"
+      "sprite": "/assets/cards/epic/fenice_solare.png"
     },
     {
       "name": "Drago Cremisi",
@@ -140,15 +140,15 @@
       "attack": 14,
       "defense": 11,
       "health": 58,
-      "sprite": "assets/cards/epic/drago_cremisi.png"
+      "sprite": "/assets/cards/epic/drago_cremisi.png"
     },
     {
-      "name": "Unicorno dell’Alba",
+      "name": "Unicorno dell'Alba",
       "description": "La sua luce protegge gli alleati e respinge i nemici.",
       "attack": 11,
       "defense": 14,
       "health": 62,
-      "sprite": "assets/cards/epic/unicorno_dell_alba.png"
+      "sprite": "/assets/cards/epic/unicorno_dell_alba.png"
     },
     {
       "name": "Leone Imperiale",
@@ -156,15 +156,15 @@
       "attack": 13,
       "defense": 13,
       "health": 60,
-      "sprite": "assets/cards/epic/leone_imperiale.png"
+      "sprite": "/assets/cards/epic/leone_imperiale.png"
     },
     {
       "name": "Fenice Celeste",
-      "description": "Porta un’aura luminosa che sembra provenire dai cieli.",
+      "description": "Porta un'aura luminosa che sembra provenire dai cieli.",
       "attack": 12,
       "defense": 15,
       "health": 64,
-      "sprite": "assets/cards/epic/fenice_celeste.png"
+      "sprite": "/assets/cards/epic/fenice_celeste.png"
     }
   ]
 }

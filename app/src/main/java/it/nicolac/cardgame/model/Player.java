@@ -19,7 +19,9 @@ public class Player {
     
 
     public void addCard(Card card) {
-        cards.add(card);
+        if(!hasCard(card.getName())) {
+            cards.add(card);
+        }
     }
 
 
@@ -32,7 +34,7 @@ public class Player {
     }
 
     public boolean hasCard(String name) {
-        return cards.parallelStream().anyMatch(c -> c.getName().equals(name));
+        return cards.stream().anyMatch(c -> c.getName().equals(name));
     }
 
     public boolean hasItem(String internalId) {

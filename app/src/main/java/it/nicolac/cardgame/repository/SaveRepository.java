@@ -7,12 +7,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import it.nicolac.cardgame.app.App;
-import it.nicolac.cardgame.model.Player;
 import it.nicolac.cardgame.model.save.PlayerSave;
 import tools.jackson.databind.ObjectMapper;
 
 public class SaveRepository {
-
 
     private static SaveRepository instance;
 
@@ -29,19 +27,23 @@ public class SaveRepository {
     }
 
     @SuppressWarnings("null")
-    public PlayerSave load() throws IOException {
-        App.LOGGER.info("Loading player data from: " + SAVE_JSON_PATH.toString());
-        if (Files.exists(SAVE_JSON_PATH)) {
-            App.LOGGER.info("Save file found. Loading data...");
-            PlayerSave playerSave = objMapper.readValue(SAVE_JSON_PATH.toFile(), PlayerSave.class);
-            App.LOGGER.info("Player data loaded successfully.");
-            App.setPlayer(new Player(playerSave));
-            return playerSave;
-        }
-        App.LOGGER.warn("No save file found. Returning empty player data.");
-        return EMPTY;
-    }
+    public PlayerSave load() {
+        App.LOGGER.info("Loading player data from: {}", SAVE_JSON_PATH.toString());
 
+        if(!Files.exists(SAVE_JSON_PATH)) {
+            App.LOGGER.warn("Save file does not exist. Returning empty save.");
+            return EMPTY;
+        }
+
+        try {
+            PlayerSave playerSave = objMapper.readValue(SAVE_JSON_PATH.toFile(), PlayerSave.class);
+            App.LOGGER.info("Loaded player data successfully.");
+            return playerSave;
+        } catch (Exception e) {
+            App.LOGGER.error("Failed to load player data from {}: {} ", SAVE_JSON_PATH.toString(), e);
+            return EMPTY;
+        }
+    }
 
     public void createNewSave() {
         App.asyncExecutor.execute(() -> {
@@ -52,11 +54,11 @@ public class SaveRepository {
             }
         });
     }
+
     public boolean doesSaveExist() {
         return Files.exists(SAVE_JSON_PATH);
     }
-
-
+    
     public static SaveRepository getInstance() {
         if(instance == null) {
             synchronized (SaveRepository.class) {

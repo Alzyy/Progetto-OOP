@@ -1,4 +1,4 @@
-### Implementazione della carta
+# Implementazione della carta
 
 Ogni carta è rappresentata nel codice dalla classe `Card`.
 
@@ -19,7 +19,7 @@ private int def;
 private HashMap<String, Integer> items;
 ```
 
-#### Attributi
+## Attributi
 
 - **`sprite`**: percorso dell'immagine della carta.
 - **`name`** e **`description`**: nome e descrizione della carta, caricati dal file JSON.
@@ -32,7 +32,7 @@ private HashMap<String, Integer> items;
 
 Gli attributi identificativi e le statistiche iniziali sono gestiti da Lombok tramite `@Data`. I dati mutabili possono essere modificati con i setter generati, mentre `sprite`, `name`, `description`, `rarity` e `maxHealth` sono final.
 
-#### Rarità
+### Rarità
 
 La rarità è rappresentata dall'enum `CardRarity`:
 
@@ -89,7 +89,7 @@ Una voce del JSON ha questa forma:
 
 Il repository espone i metodi `getCardsByRarity`, `getAllCards` e `getCardByName`. La ricerca per nome è case-insensitive.
 
-#### Persistenza
+##### Persistenza
 
 La persistenza dei dati mutabili della carta avviene tramite il record `CardSave`:
 

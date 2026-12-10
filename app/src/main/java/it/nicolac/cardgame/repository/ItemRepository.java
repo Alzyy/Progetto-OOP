@@ -12,7 +12,6 @@ import tools.jackson.databind.ObjectMapper;
 
 public class ItemRepository {
     
-
     private static ItemRepository instance;
 
     private final ConcurrentHashMap<String, Item> items = new ConcurrentHashMap<>();
@@ -51,7 +50,6 @@ public class ItemRepository {
         App.LOGGER.info("Loaded " + index + " items");
         
     }
-
 
     public static ItemRepository getInstance() {
         if(instance == null) {

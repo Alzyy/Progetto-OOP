@@ -1,17 +1,20 @@
-package it.nicolac.cardgame.ui.dialog;
+package it.nicolac.cardgame.ui.menu;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 
+import it.nicolac.cardgame.app.App;
+import it.nicolac.cardgame.model.Card;
+import it.nicolac.cardgame.ui.components.CardBox;
+
 public class MainMenu {
-
-
-
 
     public MainMenu(JFrame frame) {
         SwingUtilities.invokeLater(() -> {
@@ -52,6 +55,22 @@ public class MainMenu {
     }
 
     public void handleYourCardsClick(ActionEvent e) {
+        JPanel cardPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 12));
+        
+        for (Card card : App.getPlayer().getCards()) {
+            cardPanel.add(new CardBox(card));
+        }
+
+        JScrollPane scrollPane = new JScrollPane(cardPanel);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+    
+        JFrame cardFrame = new JFrame("Le tue carte");
+        cardFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        cardFrame.setSize(800, 600);
+        cardFrame.setLocationRelativeTo(null);
+        cardFrame.add(scrollPane);
+        cardFrame.setVisible(true);
     }
     
     public void handleInventoryClick(ActionEvent e) {
