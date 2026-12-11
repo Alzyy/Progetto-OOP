@@ -41,7 +41,6 @@ jobs:
           path: app/build/libs/*.jar
 
       - name: Publish to GitHub Release
-        if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v3
         with:
           files: app/build/libs/*.jar
