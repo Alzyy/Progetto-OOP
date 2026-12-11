@@ -70,3 +70,8 @@ Ogni pacchetto contiene 5 carte. Quando l'utente clicca **«Apri pacchetto»**, 
 I valori della tabella sono **pesi di estrazione**, non percentuali garantite. Per ogni carta, il gioco somma i pesi del pacchetto estratto, genera un numero casuale compreso tra 1 e il totale e determina la rarità corrispondente usando gli intervalli cumulativi. Poi sceglie casualmente una carta disponibile di quella rarità. La procedura viene ripetuta 5 volte.
 
 Le probabilità effettive di ciascuna rarità si ottengono dividendo il relativo peso per la somma dei pesi del pacchetto.
+
+
+### Utilizzo di AI Generativa
+
+Nel progetto è stata utilizzata l'ai generativa per la generazione degli asset, per degli aiuti sul codice per swing (maggiormente centraggio di cose) e alcuni fix sulle action di github e come brain storming (pensare al game loop e idee)
