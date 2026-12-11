@@ -8,6 +8,7 @@ import javax.swing.SwingUtilities;
 import it.nicolac.cardgame.app.App;
 import it.nicolac.cardgame.model.Player;
 import it.nicolac.cardgame.repository.SaveRepository;
+import it.nicolac.cardgame.util.UIUtils;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -45,7 +46,6 @@ public class LoadMenu {
             JButton loadGameButton = new JButton("Carica partita");
             JButton exitButton = new JButton("Esci");
 
-
             JPanel buttonPanel = new JPanel();
             buttonPanel.setLayout(new GridLayout(3, 1, 10, 10));
             buttonPanel.add(newGameButton);
@@ -62,8 +62,6 @@ public class LoadMenu {
 
             newGameButton.addActionListener(e -> handleNewGameClick(e));
             frame.setVisible(true);
-
-
         });
     }
     
@@ -91,8 +89,8 @@ public class LoadMenu {
     }
 
     public void handleExitClick(ActionEvent e) {
-        App.shutdown();
-        System.out.println("Esci button clicked!");
-        System.exit(0);
+        if(UIUtils.confirmExit((Component) e.getSource())) {
+            App.shutdown();
+        } 
     }
 }

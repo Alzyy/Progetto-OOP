@@ -3,8 +3,10 @@ package it.nicolac.cardgame.model;
 import java.util.HashMap;
 
 import it.nicolac.cardgame.exceptions.inventory.InventoryFullException;
+import it.nicolac.cardgame.exceptions.inventory.ItemNotFound;
 import it.nicolac.cardgame.model.enums.CardRarity;
 import it.nicolac.cardgame.model.save.CardSave;
+import it.nicolac.cardgame.repository.ItemRepository;
 import lombok.Data;
 
 @Data 
@@ -42,7 +44,7 @@ public class Card {
 
 
     public void addItem(Item item) {
-        if(items.size() == 4) {
+        if(!items.containsKey(item.getInternalId()) && items.size() >= 4) {
             throw new InventoryFullException();
         }
 
@@ -57,16 +59,23 @@ public class Card {
 
 
     public void useItem(String itemId, int quantity) {
-        Integer itemSave = items.get(itemId);
-        if(itemSave == null || itemSave < quantity) {
+        Integer current = items.get(itemId);
+        if(current == null || current < quantity) {
             throw new IllegalArgumentException("Not enough items or item not found");
         }
 
-        items.computeIfPresent(itemId, (k, v) -> v - quantity);
 
-        if(itemSave == null || itemSave <= 0) {
+        int remaining = current - quantity;
+        if (remaining <= 0) {
             items.remove(itemId);
+        } else {
+            items.put(itemId, remaining);
         }
+
+        ItemRepository.getInstance().getItemByID(itemId).ifPresentOrElse(
+            i -> i.useItem(this), 
+            () -> { throw new ItemNotFound(itemId); }
+        );
     }
     
     @Override 
@@ -88,6 +97,20 @@ public class Card {
 
     public CardSave toCardSave() {
         return new CardSave(name, level, exp, health, items);
+    }
+
+
+    public void addExp(long gainedExp) {
+        if(gainedExp <= 0) return;
+        this.exp += gainedExp;
+        while(this.exp >= calculateExpFromLevel(this.level + 1)) {
+            this.level++;
+        }
+    }
+
+    private long calculateExpFromLevel(int level) {
+        long l = level;
+        return 5L * l * l + 50L * l + 100L;
     }
 }
 

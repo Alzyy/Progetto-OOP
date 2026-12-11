@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
 
 import it.nicolac.cardgame.app.App;
 import it.nicolac.cardgame.model.Card;
@@ -90,7 +91,7 @@ public class CardRepository {
         if (cards.isEmpty()) {
             throw new IllegalArgumentException("No cards found for rarity: " + rarity);
         }
-        int randomIndex = (int) (Math.random() * cards.size());
+        int randomIndex = ThreadLocalRandom.current().nextInt(cards.size());
         return cards.get(randomIndex);
     }
 
@@ -99,7 +100,7 @@ public class CardRepository {
         if (allCards.isEmpty()) {
             throw new IllegalStateException("No cards available");
         }
-        int randomIndex = (int) (Math.random() * allCards.size());
+        int randomIndex = ThreadLocalRandom.current().nextInt(allCards.size());
         return allCards.get(randomIndex);
     }
 

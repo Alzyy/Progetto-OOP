@@ -3,9 +3,13 @@ package it.nicolac.cardgame.repository;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Consumer;
 
 import it.nicolac.cardgame.app.App;
+import it.nicolac.cardgame.model.Card;
 import it.nicolac.cardgame.model.Item;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -42,7 +46,8 @@ public class ItemRepository {
                 (String) itemAttr.get("internal_id"),
                 (String) itemAttr.get("name"),
                 (String) itemAttr.get("sprite"),
-                (String) itemAttr.get("description")
+                (String) itemAttr.get("description"),
+                getEffect((String) itemAttr.get("onUse"))
             );
             items.put(itemObj.getInternalId(), itemObj);
             index++;
@@ -51,6 +56,42 @@ public class ItemRepository {
         
     }
 
+
+    public Optional<Item> getItemByID(String id) {
+        if(items.containsKey(id)){
+            return Optional.of(items.get(id));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    private Consumer<Card> getEffect(String effect) {
+        if (effect == null || effect.isBlank()) return card -> {};
+
+        String parts[] = effect.trim().split("\\s+");
+        int value = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+
+        return switch (parts[0].toLowerCase()) {
+            case "addhp" -> card -> {
+                int newHp = Math.min(card.getMaxHealth(), card.getHealth() + value);
+                card.setHealth(newHp);
+            };
+            case "adddef" -> card -> {
+                card.setDef(card.getDef() + value);
+            };
+            case "addatk" -> card -> {
+                card.setAtk(card.getAtk() + value);
+            };
+            default -> throw new IllegalArgumentException("Unknown effect: " + parts[0]);
+        };
+    }
+
+
+    public Item getRandomItem() {
+        Item[] arr = (Item[]) items.values().toArray();
+        return arr[ThreadLocalRandom.current().nextInt(0, arr.length)];
+    }
+    
     public static ItemRepository getInstance() {
         if(instance == null) {
             synchronized (ItemRepository.class) {

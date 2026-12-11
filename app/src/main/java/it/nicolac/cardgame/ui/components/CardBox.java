@@ -20,13 +20,9 @@ public class CardBox extends JComponent {
     public CardBox(Card card) {
         this.card = card;
 
-        ImageIcon icon = new ImageIcon(
-            ImageCache.getImage(card.getSprite())
-        );
+        ImageIcon icon = new ImageIcon(ImageCache.getImage(card.getSprite()));
 
-        image = icon.getImage().getScaledInstance(
-            90, 90, Image.SCALE_SMOOTH
-        );
+        image = icon.getImage().getScaledInstance(90, 90, Image.SCALE_SMOOTH);
 
         setPreferredSize(new Dimension(120, 140));
         setToolTipText(card.getName());
@@ -69,7 +65,7 @@ public class CardBox extends JComponent {
         g.setColor(Color.LIGHT_GRAY);
         g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 15, 15);
 
-        g.drawImage(image, (getWidth() - 90) / 2, 10, this);
+        g.drawImage(image, (getWidth() - image.getWidth(this)) / 2, 10, this); // qua prendiamo la larghezza del component e facciamo - la larghezza dell'immagine, così la centriamo
 
         g.setColor(Color.BLACK);
         g.setFont(new Font("Arial", Font.BOLD, 12));
@@ -82,5 +78,6 @@ public class CardBox extends JComponent {
         // e quindi sottraendo la larghezza del testo dalla larghezza del component e dividendo per 2 ottieni la coordinata x per centrare il testo
         g.drawString(name, x, 120);
     }
+
 
 }

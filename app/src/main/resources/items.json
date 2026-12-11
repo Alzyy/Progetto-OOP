@@ -1,8 +1,23 @@
 {
     "health_potion": {
         "internal_id": "health_potion",
-        "name": "Health Potion",
-        "sprite": "assets/items/health_potion.png",
-        "description": "Restores 50 health points."
+        "name": "Pozione Rigenerativa",
+        "sprite": "/assets/items/health_potion.png",
+        "description": "Fa recuperare 50 punti vita alla creatura.",
+        "onUse": "addhp 50"
+    },
+    "defense_potion": {
+        "internal_id": "defense_potion",
+        "name": "Pozione di Difesa",
+        "sprite": "/assets/items/defense_potion.png",
+        "description": "Aggiunge un punto difesa alla creatura.",
+        "onUse": "adddef 1"
+    },
+    "strength_potion": {
+        "internal_id": "strength_potion",
+        "name": "Pozione di Forza",
+        "sprite": "/assets/items/strength_potion.png",
+        "description": "Aggiunge un punto attacco alla creatura.",
+        "onUse": "addatk 1"
     }
 }   

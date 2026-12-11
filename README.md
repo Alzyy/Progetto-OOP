@@ -20,13 +20,13 @@ Caffeine e HikariCP con SQLite sono stati presi in considerazione ma esclusi dal
 
 ## Stato attuale
 
-Le classi principali dei modelli, dei repository e della persistenza sono state definite. Sono già implementati il caricamento delle carte e degli oggetti da JSON, il salvataggio e il caricamento del giocatore, gli inventari e la struttura base del registro dei combattimenti.
+Le classi principali dei modelli, dei repository e della persistenza sono definite. Sono già implementati il caricamento delle carte e degli oggetti da JSON, il salvataggio e il caricamento del giocatore, gli inventari, l'assegnazione degli oggetti alle carte e gli effetti degli oggetti. Sono inoltre presenti la selezione dell'avversario, il ciclo di combattimento, il calcolo dell'esperienza e la scrittura del registro dei risultati.
 
-Il combattimento, l'apertura dei pacchetti, la selezione completa dell'avversario e i gestori degli altri menu non sono ancora implementati. Il nuovo gioco e il caricamento sono gestiti dal menu iniziale, ma alcune operazioni mostrano ancora solo i collegamenti previsti o metodi vuoti.
+L'apertura dei pacchetti non è ancora implementata. Il nuovo gioco e il caricamento sono gestiti dal menu iniziale; il pulsante **Combatti** è visibile ma il relativo gestore non avvia ancora l'interfaccia completa del combattimento.
 
 ## Game loop
 
-Il ciclo di gioco previsto è semplice:
+Il ciclo di gioco attuale è:
 
 1. Il giocatore apre un pacchetto e ottiene alcune carte.
 2. Le carte ottenute vengono aggiunte all'inventario.
@@ -40,27 +40,19 @@ Il ciclo di gioco previsto è semplice:
 
 ### Selezione dell’avversario
 
-La selezione dell'avversario descritta di seguito è una regola prevista e non è ancora presente in `CombatService`.
+`CombatService` seleziona casualmente una carta della stessa rarità della carta schierata.
 
-Quando il giocatore schiera una carta, il gioco seleziona casualmente una carta avversaria della stessa rarità. All’avversario viene assegnato un livello vicino a quello della carta schierata: il livello può variare di **1 o 2 livelli**, in positivo o in negativo.
-
-Per esempio, se la carta del giocatore è di livello 5, l’avversario può essere di livello 3, 4, 5, 6 o 7.
+Prima dell'inizio del combattimento, il codice calcola valori casuali per livello, vita, attacco e difesa dell'avversario. Il livello può variare di un livello in meno, restare invariato oppure aumentare di un livello; vita, attacco e difesa hanno rispettivamente variazioni casuali nell'intervallo da -5 a +5, da -2 a +2 e da -2 a +2, con limiti minimi a 1.
 
 ---
 
 ### Assegnazione dei punti esperienza
 
-La quantità di XP necessaria per raggiungere il livello `lvl` è calcolata con la formula:
+Il codice verifica direttamente la soglia necessaria per passare dal livello corrente al livello successivo:
 
 $$\mathrm{XP}(lvl) = 5 \cdot lvl^2 + 50 \cdot lvl + 100$$
 
-La formula è ispirata al sistema di livelli del bot Discord MEE6.
-
-Ogni carta parte dal livello 0. Per ricavare il livello a partire dagli XP accumulati, si usa:
-
-$$L = \left\lfloor \sqrt[3]{0{,}6 \cdot (xp + 225)} - 4{,}5 \right\rfloor$$
-
-La formula può differire di un livello nei primi tre livelli; dal livello 4 in poi, di solito restituisce il livello corretto.
+Ogni carta parte dal livello 0. Quando i suoi XP accumulati raggiungono la soglia del livello successivo, il livello viene incrementato. I combattimenti assegnano un valore casuale tra 50 e 150 XP alla carta vincitrice.
 
 ---
 

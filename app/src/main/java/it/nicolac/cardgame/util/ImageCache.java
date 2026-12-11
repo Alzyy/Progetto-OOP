@@ -6,9 +6,7 @@ import java.util.Map;
 
 public class ImageCache {
     
-
     private static final Map<String, Image> CACHE = new HashMap<>();
-
 
     public static Image getImage(String path) {
         if(CACHE.containsKey(path)) {

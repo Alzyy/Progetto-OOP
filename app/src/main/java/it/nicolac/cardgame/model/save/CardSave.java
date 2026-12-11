@@ -20,7 +20,7 @@ public record CardSave(String cardName, int level, long exp, int currentHealth, 
             card.set(c);
         }, () -> {
             throw new CardNotFoundException(cardName);
-        });;
+        });
         return card.get();
     }
 }

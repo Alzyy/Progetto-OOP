@@ -53,7 +53,7 @@ Una carta può associare al massimo quattro tipi diversi di oggetti. Il limite v
 
 ```java
 public void addItem(Item item) {
-    if (items.size() == 4) {
+    if (!items.containsKey(item.getInternalId()) && items.size() >= 4) {
         throw new InventoryFullException();
     }
 
@@ -67,6 +67,8 @@ public void addItem(Item item) {
 ```
 
 Il metodo `useItem(String itemId, int quantity)` consuma una quantità dell'oggetto associato alla carta. Se l'identificatore non esiste o la quantità disponibile è insufficiente, viene sollevata un'`IllegalArgumentException`.
+
+La quantità viene rimossa dalla mappa quando arriva a zero e, se l'oggetto è presente nel repository, viene applicato il relativo effetto alla carta tramite `Item.useItem(Card)`. Se l'identificatore non è presente nel repository viene sollevata `ItemNotFound`.
 
 #### Caricamento delle carte
 
@@ -83,7 +85,7 @@ Una voce del JSON ha questa forma:
   "attack": 2,
   "defense": 2,
   "health": 20,
-  "sprite": "assets/cards/common/leporillo.png"
+  "sprite": "/assets/cards/common/leporillo.png"
 }
 ```
 
@@ -104,3 +106,5 @@ public record CardSave(
 ```
 
 Quando viene salvata una carta, vengono conservati nome, livello, esperienza, vita corrente e oggetti associati. Durante il caricamento, `CardSave.toCard()` recupera la carta dal `CardRepository`, la personalizza con i dati salvati e copia gli oggetti nella mappa della carta.
+
+Il livello viene incrementato da `Card.addExp(long gainedExp)`: il metodo aggiunge i punti esperienza alla carta e controlla la soglia del livello successivo, calcolata come `5 * level² + 50 * level + 100`. Il livello può quindi aumentare più volte con un'unica assegnazione di esperienza.

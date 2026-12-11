@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import it.nicolac.cardgame.app.App;
 import it.nicolac.cardgame.model.save.CardSave;
 import it.nicolac.cardgame.model.save.PlayerSave;
 import lombok.AllArgsConstructor;
@@ -17,20 +18,28 @@ public class Player {
     private final ArrayList<Card> cards;
     private final HashMap<String, Integer> items;
     
-
     public void addCard(Card card) {
         if(!hasCard(card.getName())) {
             cards.add(card);
         }
     }
 
-
     public void removeCard(Card card) {
         cards.remove(card);
     }
 
-    public void removeItem(Item item) {
-        items.remove(item.getInternalId());
+    public void removeItem(Item item, int quantity) {
+        App.LOGGER.info("Removing item: " + item.getName() + " x" + quantity);
+        if(!hasItem(item.getInternalId())) {
+            return;
+        }
+        App.LOGGER.info("Current quantity: " + items.get(item.getInternalId()));
+        int currentQuantity = items.get(item.getInternalId());
+        if(currentQuantity <= quantity) {
+            items.remove(item.getInternalId());
+        } else {
+            items.put(item.getInternalId(), currentQuantity - quantity);
+        }
     }
 
     public boolean hasCard(String name) {
@@ -67,6 +76,8 @@ public class Player {
         return true;
     }
 
+
+    
 
     public PlayerSave toPlayerSave() {
         List<CardSave> cards = new ArrayList<>();

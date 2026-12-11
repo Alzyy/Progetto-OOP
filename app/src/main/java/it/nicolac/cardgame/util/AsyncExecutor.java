@@ -3,6 +3,7 @@ package it.nicolac.cardgame.util;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
 
 public class AsyncExecutor {
 
@@ -23,6 +24,7 @@ public class AsyncExecutor {
     }
 
     public void shutdown() {
+
         executor.shutdown();
     }
 
@@ -31,5 +33,13 @@ public class AsyncExecutor {
             instance = new AsyncExecutor();
         }
         return instance;
+    }
+
+    public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
+        return executor.awaitTermination(timeout, unit);
+    }
+
+    public void shutdownNow() {
+        executor.shutdownNow();
     }
 }
