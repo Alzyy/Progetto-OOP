@@ -2,9 +2,7 @@ name: Build JAR
 
 on:
   push:
-    branches: [main]
-    tags:
-      - "v*"
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -40,9 +38,17 @@ jobs:
           name: jar
           path: app/build/libs/*.jar
 
+      - name: Generate release tag with date
+        id: gen_tag
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "tag=build-$(date -u +%Y%m%d-%H%M)-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
       - name: Publish to GitHub Release
+        if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ steps.gen_tag.outputs.tag }}
+          name: Release ${{ steps.gen_tag.outputs.tag }}
           files: app/build/libs/*.jar
           generate_release_notes: true
           fail_on_unmatched_files: true
